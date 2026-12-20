@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>zhi zhuo ge zhizuo</title>
+<title>小迷糊圣诞节快乐</title>
 <style>
   html, body { margin: 0; padding: 0; background: #000; height: 100%; }
   body { display: flex; align-items: center; justify-content: center; }
@@ -67,13 +67,15 @@
       const z = Math.sin(ang) * rad;
       let midBoost = 1.0 - Math.abs(h - 0.55) * 1.5;
       if (midBoost < 0.15) midBoost = 0.15;
-      let g = Math.min(255, (155 + Math.floor(90 * midBoost)) + randint(-15, 20));
-      let b = Math.min(255, (185 + Math.floor(70 * midBoost)) + randint(-15, 35));
+      let r = Math.min(230, (105 + Math.floor(55 * midBoost)) + randint(-15, 15));
+      let g = Math.min(255, (165 + Math.floor(75 * midBoost)) + randint(-15, 20));
+      let b = Math.min(255, (235 + Math.floor(20 * midBoost)) + randint(-10, 20));
       if (Math.random() < 0.08) {
-        g = 255 - randint(0, 35);
-        b = 230 + randint(0, 25);
+        r = 225 + randint(0, 25);
+        g = 240 + randint(0, 15);
+        b = 255;
       }
-      push(x, y, z, 255, g, b);
+      push(x, y, z, r, g, b);
     }
     const fillN = TREE_POINTS - spiralN;
     for (let i = 0; i < fillN; i++) {
@@ -86,7 +88,7 @@
       const ang = Math.random() * TAU;
       const x = Math.cos(ang) * rad + rand(-0.08, 0.08);
       const z = Math.sin(ang) * rad + rand(-0.08, 0.08);
-      push(x, y, z, 255, randint(165, 225), randint(190, 250));
+      push(x, y, z, randint(140, 190), randint(190, 230), randint(220, 255));
     }
   })();
 
@@ -132,11 +134,12 @@
         const dist = Math.hypot(x, y);
         let factor = 1.15 - 0.5 * dist;
         if (factor < 0.35) factor = 0.35;
-        let g = Math.floor(130 * factor + 80);
-        if (g < 120) g = 120; if (g > 255) g = 255;
-        let b = Math.floor(190 * factor + 70);
-        if (b < 120) b = 120; if (b > 255) b = 255;
-        push(wx, wy, wz, 255, g, b);
+        let hR = Math.floor(115 * factor + 25);
+        if (hR < 60) hR = 60; if (hR > 220) hR = 220;
+        let hG = Math.floor(165 * factor + 55);
+        if (hG < 90) hG = 90; if (hG > 255) hG = 255;
+        const hB = 255;
+        push(wx, wy, wz, hR, hG, hB);
         cnt++;
       }
     }
@@ -269,10 +272,10 @@
     }
 
     // 唯一保留的文字：其余原文案（Merry Christmas / 647）已移除
-    ctx.font = '45px "Monotype Corsiva", "Segoe Script", "Brush Script MT", "Comic Sans MS", cursive';
+    ctx.font = '45px "Monotype Corsiva", "Segoe Script", "Brush Script MT", "Kaiti SC", "KaiTi", "STKaiti", "Microsoft YaHei", cursive';
     ctx.textBaseline = 'top';
     ctx.fillStyle = '#ffffff';
-    ctx.fillText('zhi zhuo ge zhizuo', 40, Math.floor(H / 3));
+    ctx.fillText('小迷糊圣诞节快乐', 40, Math.floor(H / 3));
 
     drawSnow();
     angle += 0.0045 * dt * 60;
