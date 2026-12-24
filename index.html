@@ -134,12 +134,13 @@
         const dist = Math.hypot(x, y);
         let factor = 1.15 - 0.5 * dist;
         if (factor < 0.35) factor = 0.35;
-        let hR = Math.floor(115 * factor + 25);
-        if (hR < 60) hR = 60; if (hR > 220) hR = 220;
-        let hG = Math.floor(165 * factor + 55);
-        if (hG < 90) hG = 90; if (hG > 255) hG = 255;
-        const hB = 255;
+        const hR = 255;
+        let hG = Math.floor(95 * factor + 35);
+        if (hG < 40) hG = 40; if (hG > 175) hG = 175;
+        let hB = Math.floor(90 * factor + 30);
+        if (hB < 35) hB = 35; if (hB > 165) hB = 165;
         push(wx, wy, wz, hR, hG, hB);
+
         cnt++;
       }
     }
